@@ -2,7 +2,7 @@
 images:
 - name: linuxserver/radarr
   newName: ghcr.io/linuxserver/radarr
-  newTag: version-6.4.4.10685@sha256:7a20f20de63706eee2ff6e4ac1f989a70c961f456aa47ccb6c78f2bb7657d9ae
+  newTag: version-7.0.3.10918@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
 labels:
 - pairs:
     "app.kubernetes.io/name": radarr
