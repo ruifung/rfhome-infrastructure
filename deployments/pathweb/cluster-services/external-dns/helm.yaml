@@ -107,9 +107,6 @@ spec:
     - service
     - crd
     - gateway-httproute
-    - gateway-tlsroute
-    - gateway-tcproute
-    - gateway-udproute
     provider:
       name: rfc2136
     policy: sync
@@ -169,9 +166,6 @@ spec:
     - service
     - crd
     - gateway-httproute
-    - gateway-tlsroute
-    - gateway-tcproute
-    - gateway-udproute
     provider: rfc2136
     policy: sync
     env:
