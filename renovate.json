@@ -13,6 +13,21 @@
   },
   "packageRules": [
     {
+      "description": "Batch all docker image digest updates into a single PR",
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose",
+        "helm-values",
+        "kubernetes",
+        "flux",
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "groupName": "Docker image digests"
+    },
+    {
       "matchFileNames": [
         "pulumi/**"
       ],
