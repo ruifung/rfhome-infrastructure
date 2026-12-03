@@ -21,6 +21,8 @@ spec:
   dependsOn:
   - name: traefik
   values:
+    image:
+      tag: v3.7.20
     nameOverride: traefik-external
     fullnameOverride: traefik-external
     priorityClassName: rfhome-home-critical
