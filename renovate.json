@@ -14,13 +14,8 @@
   "packageRules": [
     {
       "description": "Batch all docker image digest updates into a single PR",
-      "matchManagers": [
-        "dockerfile",
-        "docker-compose",
-        "helm-values",
-        "kubernetes",
-        "flux",
-        "custom.regex"
+      "matchDatasources": [
+        "docker"
       ],
       "matchUpdateTypes": [
         "digest"
@@ -42,6 +37,13 @@
         "minor"
       ],
       "groupName": "Pathweb Workloads (non-major)"
+    },
+    {
+      "description": "Wait 30 days before updating LiteLLM artifacts",
+      "matchFileNames": [
+        "deployments/pathweb/workloads/ai-lab/litellm/**"
+      ],
+      "minimumReleaseAge": "30 days"
     },
     {
       "matchFileNames": [
