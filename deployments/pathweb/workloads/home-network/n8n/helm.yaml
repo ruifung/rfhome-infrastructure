@@ -120,7 +120,7 @@ spec:
       enabled: true
       image:
         repository: n8nio/runners
-        tag: 2.50.6@sha256:5b20dbff5c63dc3d8690631ac649fbda0047ed0513400b4d2424e93260035bf6
+        tag: 3.5.2@sha256:c9416ac14ab9964ec2f53ab341602f0548613189f6d2583d1cf30654518cd79b
       authToken:
         existingSecret: n8n-secret
         existingSecretKey: N8N_TASK_RUNNER_AUTH_TOKEN
