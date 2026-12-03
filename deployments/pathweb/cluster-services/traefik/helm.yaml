@@ -18,6 +18,8 @@ spec:
   driftDetection:
     mode: enabled
   values:
+    image:
+      tag: v3.7.20
     priorityClassName: rfhome-network-critical
     nodeSelector:
       kubernetes.io/os: linux
