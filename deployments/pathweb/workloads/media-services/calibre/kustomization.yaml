@@ -2,7 +2,7 @@
 images:
 - name: linuxserver/calibre
   newName: ghcr.io/linuxserver/calibre
-  newTag: version-v9.20.0@sha256:a2baac27eb53fd7d3dc35f361a319fcf95cdc765eedee126f0220ae3525b0aab
+  newTag: version-v9.20.0@sha256:23fce5825b400333d106b72b460c93a378658ba81eb7bddf958b97a45b3a6345
 labels:
 - pairs:
     "app.kubernetes.io/name": calibre
