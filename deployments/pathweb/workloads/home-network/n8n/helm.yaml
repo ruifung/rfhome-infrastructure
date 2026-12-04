@@ -48,7 +48,7 @@ spec:
     fullnameOverride: n8n
     image:
       repository: n8nio/n8n
-      tag: 3.5.2@sha256:8f5fd6ddf4a23bbec5fb06eca2a590718415b7460642329dc9dfe5497eb94b49
+      tag: 3.5.3@sha256:73d85edc6dac487862229d38374895863f83256059500002ecda47114e498636
     secretRefs:
       existingSecret: n8n-secret
     securityContext:
@@ -120,7 +120,7 @@ spec:
       enabled: true
       image:
         repository: n8nio/runners
-        tag: 3.5.2@sha256:c9416ac14ab9964ec2f53ab341602f0548613189f6d2583d1cf30654518cd79b
+        tag: 3.5.3@sha256:0501045a5898aa5aaf1eee40288b162f84c98be0eade7d1c5bdf7244d0249e9b
       authToken:
         existingSecret: n8n-secret
         existingSecretKey: N8N_TASK_RUNNER_AUTH_TOKEN
@@ -218,7 +218,7 @@ spec:
             path: /spec/template/spec/initContainers
             value:
             - name: patch-n8n
-              image: n8nio/n8n:3.5.2@sha256:8f5fd6ddf4a23bbec5fb06eca2a590718415b7460642329dc9dfe5497eb94b49
+              image: n8nio/n8n:3.5.3@sha256:73d85edc6dac487862229d38374895863f83256059500002ecda47114e498636
               command:
               - sh
               - /etc/n8n-scripts/activate-ee.sh

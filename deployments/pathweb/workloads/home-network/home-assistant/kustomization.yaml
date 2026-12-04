@@ -8,7 +8,7 @@ images:
 - name: ghcr.io/matter-js/matterjs-server
   newTag: "1.6.1@sha256:5591f9f65926ca4b13b34cfd9c9888cb9d9ee9f147fe0b04c8e025cbeeee0eb7"
 - name: alpine
-  newTag: "3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+  newTag: "3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
 resources:
 - deployment.yaml
 - service.yaml
