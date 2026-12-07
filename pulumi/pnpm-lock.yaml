@@ -16,10 +16,10 @@ importers:
         version: file:sdks/authentik
       '@pulumi/aws':
         specifier: ^7.10.0
-        version: 7.55.0(typescript@7.0.2)
+        version: 7.56.0(typescript@7.0.2)
       '@pulumi/cloudflare':
         specifier: ^6.10.1
-        version: 6.24.0(typescript@7.0.2)
+        version: 6.25.0(typescript@7.0.2)
       '@pulumi/cloudinit':
         specifier: ^1.4.14
         version: 1.6.4(typescript@7.0.2)
@@ -243,11 +243,11 @@ packages:
   '@pulumi/authentik@file:sdks/authentik':
     resolution: {directory: sdks/authentik, type: directory}
 
-  '@pulumi/aws@7.55.0':
-    resolution: {integrity: sha512-lrCwgPGi6o10FR70UZrtvAkqYi9mgoK72z77iStfntHK1V+MH+R3+ZhlWMjpriKwtRADlffUwnmp6bQsNpSa4w==}
+  '@pulumi/aws@7.56.0':
+    resolution: {integrity: sha512-0JsVslEueltfw1iHX2FwotXu6oztixQj8Ohg0aWuDL4xrTOlM2fBz5YCh5BRGBQXy1cTZ0kuiUykxAGxkmpG+w==}
 
-  '@pulumi/cloudflare@6.24.0':
-    resolution: {integrity: sha512-UsgQbHLExQgIFLoGjACgpTeRp359khU6wCNyQ7CNqK6hzgRgyOWKRXg1GqZYOKLEXmA/nKv32p+2S3gM0Va1Vg==}
+  '@pulumi/cloudflare@6.25.0':
+    resolution: {integrity: sha512-5hhE7GqskZD0gXAPpFehRDiJlFE6DBhjrb2b2YdpUEPtt2hsOgITtWG5qg4CpX6UNcqkyjyZCumbgQ0REngtZw==}
 
   '@pulumi/cloudinit@1.6.4':
     resolution: {integrity: sha512-XTqRys3l8lNiqCi8ONX3jKbbfUG489wHxukc0DCBppVwMNLoeDdS6M08O5JJrOA/zw0tLDLAF2D7fpCV8q113A==}
@@ -925,7 +925,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@pulumi/aws@7.55.0(typescript@7.0.2)':
+  '@pulumi/aws@7.56.0(typescript@7.0.2)':
     dependencies:
       '@pulumi/pulumi': 3.279.0(typescript@7.0.2)
       mime: 2.6.0
@@ -934,7 +934,7 @@ snapshots:
       - ts-node
       - typescript
 
-  '@pulumi/cloudflare@6.24.0(typescript@7.0.2)':
+  '@pulumi/cloudflare@6.25.0(typescript@7.0.2)':
     dependencies:
       '@pulumi/pulumi': 3.279.0(typescript@7.0.2)
     transitivePeerDependencies:
