@@ -2,7 +2,7 @@
 images:
 - name: linuxserver/lidarr
   newName: ghcr.io/linuxserver/lidarr
-  newTag: version-3.1.6.5079@sha256:3f8b3852b29be71c5cc3d070350d9993931323c96d0fadfbc64235794b3fc1af
+  newTag: version-3.1.6.5079@sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4
 labels:
 - pairs:
     "app.kubernetes.io/name": lidarr
