@@ -56,3 +56,4 @@ export interface GetUsersUser {
     username: string;
     uuid: string;
 }
+
