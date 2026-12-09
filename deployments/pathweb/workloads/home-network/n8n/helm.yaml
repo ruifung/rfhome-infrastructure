@@ -8,8 +8,8 @@ spec:
   interval: 24h
   url: oci://ghcr.io/n8n-io/n8n-helm-chart/n8n
   ref:
-    tag: 2.0.0
-    digest: sha256:142b14d8cdcae9e1fd41d0004deed26f23a11da7c94e064439d594687840d5a1
+    tag: 2.1.0
+    digest: sha256:0f813984141f12eef691f1b4c1c572c9ed1a0ba2695005333172576571efe701
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
