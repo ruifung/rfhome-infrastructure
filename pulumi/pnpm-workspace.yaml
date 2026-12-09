@@ -1,5 +1,8 @@
----
-onlyBuiltDependencies:
-- '@pulumi/authentik'
-- '@pulumi/dns'
-- '@pulumi/forgejo'
+allowBuilds:
+  '@pulumi/authentik@file:sdks/authentik': true
+  '@pulumi/command': true
+  '@pulumi/dns@file:sdks/dns': true
+  '@pulumi/forgejo@file:sdks/forgejo': true
+  '@pulumi/kubernetes': true
+  '@pulumi/talos@file:sdks/talos': true
+  protobufjs: true

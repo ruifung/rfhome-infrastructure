@@ -9,7 +9,7 @@ import { prepareNodeCloudInit } from './pve-helper';
 const node = nodes.worker1
 const cloudInitData = prepareNodeCloudInit(node, pathwebClusterParent)
 
-export const pathwebWorker1VM = new proxmoxve.vm.VirtualMachine("pathweb-worker-1", {
+export const pathwebWorker1VM = new proxmoxve.VmLegacy("pathweb-worker-1", {
     name: node.hostname,
     machine: "q35",
     bios: "ovmf",
@@ -90,5 +90,6 @@ export const pathwebWorker1VM = new proxmoxve.vm.VirtualMachine("pathweb-worker-
     parent: pathwebClusterParent,
     provider: pveVoyager,
     protect: false,
-    ignoreChanges: ['disks[0].speed']
+    ignoreChanges: ['disks[0].speed'],
+    aliases: [{ type: 'proxmoxve:VM/virtualMachine:VirtualMachine' }]
 });

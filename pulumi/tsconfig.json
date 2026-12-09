@@ -1,6 +1,7 @@
 {
     "compilerOptions": {
         "strict": true,
+        "rootDir": ".",
         "outDir": "bin",
         "target": "es2020",
         "module": "nodenext",

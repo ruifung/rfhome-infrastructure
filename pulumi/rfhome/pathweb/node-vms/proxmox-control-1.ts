@@ -11,7 +11,7 @@ import { pathwebControl2VM } from './proxmox-control-2';
 const node = nodes.control1
 const cloudInitData = prepareNodeCloudInit(node, pathwebClusterParent)
 
-export const pathwebControl1VM = new proxmoxve.vm.VirtualMachine("pathweb-control-1", {
+export const pathwebControl1VM = new proxmoxve.VmLegacy("pathweb-control-1", {
     name: node.hostname,
     machine: "q35",
     bios: "ovmf",
@@ -85,6 +85,7 @@ export const pathwebControl1VM = new proxmoxve.vm.VirtualMachine("pathweb-contro
     parent: pathwebClusterParent,
     provider: pveVoyager,
     protect: true,
-    ignoreChanges: ['disks[0].speed'],
-    dependsOn: [pathwebControl2VM]
+    ignoreChanges: ['disks[0].speed', 'cdrom'],
+    dependsOn: [pathwebControl2VM],
+    aliases: [{ type: 'proxmoxve:VM/virtualMachine:VirtualMachine' }]
 });

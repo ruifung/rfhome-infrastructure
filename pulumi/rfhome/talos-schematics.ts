@@ -1,4 +1,4 @@
-import { imagefactory } from '@pulumiverse/talos'
+import * as talos from '@pulumi/talos'
 
 const commonKernelArgs = [
     "net.ifnames=0"
@@ -15,7 +15,7 @@ const commonOfficialExtensions = [
     "siderolabs/youki",
 ]
 
-const noclodQemuSchematic = new imagefactory.Schematic('nocloud-qemu', {
+const noclodQemuSchematic = new talos.ImageFactorySchematic('nocloud-qemu', {
     schematic: JSON.stringify({
         customization: {
             extraKernelArgs: [
@@ -29,9 +29,9 @@ const noclodQemuSchematic = new imagefactory.Schematic('nocloud-qemu', {
             }
         }
     })
-}, {replaceOnChanges: ['schematic']})
+}, {replaceOnChanges: ['schematic'], aliases: [{ type: 'talos:imageFactory/schematic:Schematic' }]})
 
-const nocloudQemuAmdGpuSchematic = new imagefactory.Schematic('nocloud-qemu-amdgpu', {
+const nocloudQemuAmdGpuSchematic = new talos.ImageFactorySchematic('nocloud-qemu-amdgpu', {
     schematic: JSON.stringify({
         customization: {
             extraKernelArgs: [
@@ -46,9 +46,9 @@ const nocloudQemuAmdGpuSchematic = new imagefactory.Schematic('nocloud-qemu-amdg
             }
         }
     })
-}, {replaceOnChanges: ['schematic']})
+}, {replaceOnChanges: ['schematic'], aliases: [{ type: 'talos:imageFactory/schematic:Schematic' }]})
 
-const nocloudQemuI915GpuSchematic = new imagefactory.Schematic('nocloud-qemu-i915', {
+const nocloudQemuI915GpuSchematic = new talos.ImageFactorySchematic('nocloud-qemu-i915', {
     schematic: JSON.stringify({
         customization: {
             extraKernelArgs: [
@@ -63,9 +63,9 @@ const nocloudQemuI915GpuSchematic = new imagefactory.Schematic('nocloud-qemu-i91
             }
         }
     })
-}, {replaceOnChanges: ['schematic']})
+}, {replaceOnChanges: ['schematic'], aliases: [{ type: 'talos:imageFactory/schematic:Schematic' }]})
 
-const nocloudQemuNvidiaGpuSchematic = new imagefactory.Schematic('nocloud-qemu-nvidia', {
+const nocloudQemuNvidiaGpuSchematic = new talos.ImageFactorySchematic('nocloud-qemu-nvidia', {
     schematic: JSON.stringify({
         customization: {
             extraKernelArgs: [
@@ -81,9 +81,9 @@ const nocloudQemuNvidiaGpuSchematic = new imagefactory.Schematic('nocloud-qemu-n
             }
         }
     })
-}, {replaceOnChanges: ['schematic']})
+}, {replaceOnChanges: ['schematic'], aliases: [{ type: 'talos:imageFactory/schematic:Schematic' }]})
 
-const metalRpiSchematic = new imagefactory.Schematic('metal-rpi', {
+const metalRpiSchematic = new talos.ImageFactorySchematic('metal-rpi', {
     schematic: JSON.stringify({
         overlay: {
             image: "siderolabs/sbc-raspberrypi",
@@ -101,7 +101,7 @@ const metalRpiSchematic = new imagefactory.Schematic('metal-rpi', {
             }
         }
     })
-}, {replaceOnChanges: ['schematic']})
+}, {replaceOnChanges: ['schematic'], aliases: [{ type: 'talos:imageFactory/schematic:Schematic' }]})
 
 export const nocloud = {
     qemu: {

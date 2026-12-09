@@ -11,7 +11,7 @@ import { prepareNodeCloudInit } from './pve-helper';
 const node = nodes.control3
 const cloudInitData = prepareNodeCloudInit(node, pathwebClusterParent)
 
-export const pathwebControl3VM = new proxmoxve.vm.VirtualMachine("pathweb-control-3", {
+export const pathwebControl3VM = new proxmoxve.VmLegacy("pathweb-control-3", {
     name: node.hostname,
     vmId: 103,
     machine: "q35",
@@ -29,7 +29,7 @@ export const pathwebControl3VM = new proxmoxve.vm.VirtualMachine("pathweb-contro
         floating: 6144,
     },
     disks: [{
-        datastoreId: "local-zfs",
+        datastoreId: "truenas-nvme",
         discard: "on",
         "interface": "scsi0",
         iothread: true,
@@ -37,7 +37,7 @@ export const pathwebControl3VM = new proxmoxve.vm.VirtualMachine("pathweb-contro
         ssd: true,
     }],
     efiDisk: {
-        datastoreId: "local-zfs",
+        datastoreId: "truenas-nvme",
         preEnrolledKeys: false,
         type: "4m",
     },
@@ -86,5 +86,6 @@ export const pathwebControl3VM = new proxmoxve.vm.VirtualMachine("pathweb-contro
     parent: pathwebClusterParent,
     provider: pveBaldric,
     protect: true,
-    ignoreChanges: ['disks[0].speed']
+    ignoreChanges: ['disks[0].speed', 'cdrom'],
+    aliases: [{ type: 'proxmoxve:VM/virtualMachine:VirtualMachine' }]
 });

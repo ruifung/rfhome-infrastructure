@@ -99,18 +99,18 @@ export const workerBaldric: NodeDefinition = {
     }
 }
 
-export const workerBaldric2: NodeDefinition = {
-    address: '10.229.97.238',
-    hostname: 'pathweb-worker-baldric-2',
-    role: 'worker',
-    schematic: schematics.nocloud.qemu.default,
-    labels: {
-        ...rfhomeLabels,
-        'node-group': 'baldric',
-        'physical-node': 'rfhome-baldric',
-        'topology.kubernetes.io/zone': 'rfhome-baldric'
-    }
-}
+// export const workerBaldric2: NodeDefinition = {
+//     address: '10.229.97.238',
+//     hostname: 'pathweb-worker-baldric-2',
+//     role: 'worker',
+//     schematic: schematics.nocloud.qemu.default,
+//     labels: {
+//         ...rfhomeLabels,
+//         'node-group': 'baldric',
+//         'physical-node': 'rfhome-baldric',
+//         'topology.kubernetes.io/zone': 'rfhome-baldric'
+//     }
+// }
 
 export const controlplaneNodes = [control1, control2, control3]
 export const workerNodes = [

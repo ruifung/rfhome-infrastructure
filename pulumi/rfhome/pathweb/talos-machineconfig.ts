@@ -1,7 +1,7 @@
 import * as local from '@pulumi/local';
 import * as pulumi from '@pulumi/pulumi';
 import { ComponentResource } from '@pulumi/pulumi';
-import * as talos from '@pulumiverse/talos';
+import * as talos from '@pulumi/talos';
 import * as yaml from 'js-yaml';
 import { getNodePatches } from './config-patches/talos-patches';
 import { clusterNodes } from './talos-nodes';
@@ -17,12 +17,16 @@ const clusterName = pathwebConfig.require('cluster-name')
 
 export const pathwebClusterParent = new ComponentResource('anchor:talos-cluster', 'pathweb')
 
-export const secrets = new talos.machine.Secrets("pathweb-secrets", { talosVersion: "v1.3" }, { parent: pathwebClusterParent, protect: true })
+export const secrets = new talos.MachineSecrets("pathweb-secrets", { talosVersion: "v1.3" }, {
+    parent: pathwebClusterParent,
+    protect: true,
+    aliases: [{ type: 'talos:machine/secrets:Secrets' }],
+})
 
-const generatedMachineConfigurations: { [key: string]: pulumi.Output<talos.machine.GetConfigurationResult> } = {}
-export function generateMachineConfiguration(node: NodeDefinition): pulumi.Output<talos.machine.GetConfigurationResult> {
+const generatedMachineConfigurations: { [key: string]: pulumi.Output<talos.GetMachineConfigurationResult> } = {}
+export function generateMachineConfiguration(node: NodeDefinition): pulumi.Output<talos.GetMachineConfigurationResult> {
     generatedMachineConfigurations[node.hostname] = generatedMachineConfigurations[node.hostname] ??
-        talos.machine.getConfigurationOutput({
+        talos.getMachineConfigurationOutput({
             machineSecrets: secrets.machineSecrets,
             clusterName: pathwebConfig.require('cluster-name'),
             clusterEndpoint: pathwebConfig.require('cluster-endpoint'),
@@ -37,7 +41,7 @@ export function generateMachineConfiguration(node: NodeDefinition): pulumi.Outpu
     return generatedMachineConfigurations[node.hostname]
 }
 
-const machineConfigurations: { [hostname: string]: pulumi.Output<talos.machine.GetConfigurationResult> } = {}
+const machineConfigurations: { [hostname: string]: pulumi.Output<talos.GetMachineConfigurationResult> } = {}
 // Write the config files where the legacy powershell scripts expect them.
 for (const node of clusterNodes) {
     const config = generateMachineConfiguration(node)

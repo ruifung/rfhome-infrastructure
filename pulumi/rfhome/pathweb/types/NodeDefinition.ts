@@ -1,4 +1,4 @@
-import { Schematic } from '@pulumiverse/talos/imagefactory';
+import { ImageFactorySchematic } from '@pulumi/talos';
 
 export interface VMSpec {
     cpu: number
@@ -8,7 +8,7 @@ export interface NodeDefinition {
     hostname: string;
     role: 'controlplane' | 'worker';
     labels?: { [label: string]: string; };
-    schematic: Schematic;
+    schematic: ImageFactorySchematic;
 
     vmSpec?: VMSpec;
 }

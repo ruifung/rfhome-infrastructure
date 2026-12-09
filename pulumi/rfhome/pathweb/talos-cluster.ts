@@ -3,19 +3,19 @@ import * as forgejo from '@pulumi/forgejo';
 import * as k8s from '@pulumi/kubernetes';
 import * as pulumi from '@pulumi/pulumi';
 import * as tls from '@pulumi/tls';
-import * as talos from '@pulumiverse/talos';
+import * as talos from '@pulumi/talos';
 import { pathwebControl1VM } from "./node-vms/proxmox-control-1";
 import { pathwebControl2VM } from "./node-vms/proxmox-control-2";
 import { pathwebControl3VM } from "./node-vms/proxmox-control-3";
 import { generateMachineConfiguration, pathwebClusterParent, secrets } from "./talos-machineconfig";
 import { control1, control2, control3, controlplaneNodes, worker1, workerNodes } from "./talos-nodes";
-import { VirtualMachine } from '@muhlba91/pulumi-proxmoxve/vm';
+import { VmLegacy } from '@muhlba91/pulumi-proxmoxve/vmLegacy';
 
 const pathwebConfig = new pulumi.Config('talos-pathweb')
 const homelabConfig = new pulumi.Config('homelab')
 const serverDomain = homelabConfig.require('servers-domain')
 
-type VmMap = {[hostname: string]: VirtualMachine}
+type VmMap = {[hostname: string]: VmLegacy}
 
 const controlPlaneVms: VmMap = {
     [control1.hostname]: pathwebControl1VM,
@@ -32,21 +32,30 @@ const controlPlaneApply = []
 for (const node of controlplaneNodes) {
     const vm = controlPlaneVms[node.hostname]
 
-    const configApply = new talos.machine.ConfigurationApply(`talos-apply-pathweb-${node.hostname}`, {
+    const configApply = new talos.MachineConfigurationApply(`talos-apply-pathweb-${node.hostname}`, {
         clientConfiguration: secrets.clientConfiguration,
         machineConfigurationInput: generateMachineConfiguration(node).machineConfiguration,
         applyMode: 'auto',
         node: `${node.hostname}.${serverDomain}`,
-    }, { dependsOn: [vm], deletedWith: vm, parent: vm })
+    }, {
+        dependsOn: [vm],
+        deletedWith: vm,
+        parent: vm,
+        aliases: [{ type: 'talos:machine/configurationApply:ConfigurationApply' }],
+    })
 
     controlPlaneApply.push(configApply)
 }
 
 // Bootstrap the talos cluster
-const talosBootstrap = new talos.machine.Bootstrap('pathweb-cluster-bootstrap', {
+const talosBootstrap = new talos.MachineBootstrap('pathweb-cluster-bootstrap', {
     clientConfiguration: secrets.clientConfiguration,
     node: controlPlaneApply[0].node
-}, { parent: pathwebClusterParent, dependsOn: [...controlPlaneApply] })
+}, {
+    parent: pathwebClusterParent,
+    dependsOn: [...controlPlaneApply],
+    aliases: [{ type: 'talos:machine/bootstrap:Bootstrap' }],
+})
 
 // Apply configurations to worker nodes
 for (const node of workerNodes) {
@@ -61,20 +70,29 @@ for (const node of workerNodes) {
         dependsOn.push(vm)
     }
 
-    new talos.machine.ConfigurationApply(`talos-apply-pathweb-${node.hostname}`, {
+    new talos.MachineConfigurationApply(`talos-apply-pathweb-${node.hostname}`, {
         clientConfiguration: secrets.clientConfiguration,
         machineConfigurationInput: generateMachineConfiguration(node).machineConfiguration,
         applyMode: 'auto',
         node: `${node.hostname}.${serverDomain}`,
         endpoint: `controlplane.${pathwebConfig.require('cluster-domain')}` // Worker nodes can't be contacted directly.
-    },  {parent, deletedWith, dependsOn})
+    },  {
+        parent,
+        deletedWith,
+        dependsOn,
+        aliases: [{ type: 'talos:machine/configurationApply:ConfigurationApply' }],
+    })
 }
 
 // Generate a kubeconfig for provisioning K8S resources
-const talosKubeConfig = new talos.cluster.Kubeconfig('pathweb-talos-kubeconfig', {
+const talosKubeConfig = new talos.ClusterKubeconfig('pathweb-talos-kubeconfig', {
     clientConfiguration: secrets.clientConfiguration,
     node: `controlplane.${pathwebConfig.require('cluster-domain')}`
-}, { parent: pathwebClusterParent, dependsOn: [...controlPlaneApply, talosBootstrap] })
+}, {
+    parent: pathwebClusterParent,
+    dependsOn: [...controlPlaneApply, talosBootstrap],
+    aliases: [{ type: 'talos:cluster/kubeconfig:Kubeconfig' }],
+})
 
 // Instantiate a k8s provider using the generated kubeconfig
 const provider = new k8s.Provider('pathweb-k8s', {
@@ -159,5 +177,10 @@ const deployKeys = [
 // Load the FluxInstance CRD. Cluster management from this point on is handled by FluxCD.
 const fluxInstance = new k8s.yaml.ConfigFile('pathweb-flux-instance', {
     file: '../clusters/pathweb/flux-instance.yaml',
-    skipAwait: true
-}, {provider, parent: fluxOperator, dependsOn: [fluxOperator, ...deployKeys, k8sSecret], deletedWith: fluxOperator})
+    skipAwait: true,
+    transformations: [(resource, opts) => {
+        if (resource.kind === 'FluxInstance' && resource.metadata?.name === 'flux') {
+            opts.retainOnDelete = true
+        }
+    }]
+}, {provider, parent: fluxOperator, dependsOn: [fluxOperator, ...deployKeys, k8sSecret]})

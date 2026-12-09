@@ -1,4 +1,3 @@
----
 name: rfhome-infrastructure
 description: RFHome Homelab IaC
 runtime:
@@ -14,14 +13,19 @@ packages:
     source: terraform-provider
     version: 1.0.1
     parameters:
-    - goauthentik/authentik
+      - goauthentik/authentik
   dns:
     source: terraform-provider
     version: 1.0.1
     parameters:
-    - hashicorp/dns
+      - hashicorp/dns
   forgejo:
     source: terraform-provider
     version: 1.0.1
     parameters:
-    - svalabs/forgejo
+      - svalabs/forgejo
+  talos:
+    source: terraform-provider
+    version: 1.0.1
+    parameters:
+      - siderolabs/talos

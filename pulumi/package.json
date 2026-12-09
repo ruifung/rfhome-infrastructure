@@ -1,9 +1,13 @@
 {
     "name": "rfhome-infrastructure",
     "main": "index.ts",
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    },
     "devDependencies": {
         "@types/node": "^26.0.0",
-        "typescript": "^7.0.0"
+        "@typescript/native": "npm:typescript@^7.0.2",
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
     "dependencies": {
         "@muhlba91/pulumi-proxmoxve": "^8.0.0",
@@ -16,13 +20,14 @@
         "@pulumi/forgejo": "file:sdks\\forgejo",
         "@pulumi/gcp": "^10.0.0",
         "@pulumi/github": "^6.8.0",
-        "@pulumi/kubernetes": "^4.23.0",
+        "@pulumi/kubernetes": "4.26.0",
         "@pulumi/local": "^0.1.6",
         "@pulumi/pulumi": "^3.113.0",
         "@pulumi/random": "^4.18.4",
+        "@pulumi/talos": "file:sdks\\talos",
         "@pulumi/tls": "^5.2.2",
-        "@pulumiverse/talos": "^0.8.1",
-        "@types/js-yaml": "^4.0.9"
+        "@types/js-yaml": "^4.0.9",
+        "js-yaml": "^4.1.0"
     },
     "trustedDependencies": [
         "@pulumi/authentik",

@@ -1,0 +1,47 @@
+{
+    "compilerOptions": {
+        // Output
+        "outDir": "bin",
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true,
+        "stripInternal": true,
+        // Environment
+        "target": "ES2022",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "moduleDetection": "force",
+        "types": ["node"],
+        // Type Checking
+        "strict": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitReturns": true,
+        "skipLibCheck": true
+    },
+    "files": [
+        "cluster.ts",
+        "clusterKubeconfig.ts",
+        "config/index.ts",
+        "config/vars.ts",
+        "getClientConfiguration.ts",
+        "getClusterHealth.ts",
+        "getClusterKubeconfig.ts",
+        "getImageFactoryExtensionsVersions.ts",
+        "getImageFactoryOverlaysVersions.ts",
+        "getImageFactoryUrls.ts",
+        "getImageFactoryVersions.ts",
+        "getMachineConfiguration.ts",
+        "getMachineDisks.ts",
+        "imageFactorySchematic.ts",
+        "index.ts",
+        "machine.ts",
+        "machineBootstrap.ts",
+        "machineConfigurationApply.ts",
+        "machineSecrets.ts",
+        "provider.ts",
+        "types/index.ts",
+        "types/input.ts",
+        "types/output.ts",
+        "utilities.ts"
+    ]
+}
