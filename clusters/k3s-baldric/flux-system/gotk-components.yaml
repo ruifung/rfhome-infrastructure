@@ -4216,7 +4216,7 @@ spec:
             resourceFieldRef:
               containerName: manager
               resource: limits.memory
-        image: ghcr.io/fluxcd/notification-controller:v1.10.1
+        image: ghcr.io/fluxcd/notification-controller:v1.10.2
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
