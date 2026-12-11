@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: code-server
-        image: ghcr.io/linuxserver/code-server:4.149.1
+        image: ghcr.io/linuxserver/code-server:4.150.0
         securityContext:
           allowPrivilegeEscalation: false
         env:
