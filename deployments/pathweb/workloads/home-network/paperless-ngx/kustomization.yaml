@@ -1,7 +1,7 @@
 ---
 images:
 - name: docker.io/library/redis
-  newTag: 8.12.2@sha256:ff2d5c1a874e9405c678240a9ba675906e78947d50cd564d34bcf6ba4c6125da
+  newTag: 8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
 - name: docker.io/gotenberg/gotenberg
   newTag: 9.13.0@sha256:5365650fad7b5e49bdff05b4a07486c64131c889008b0799a578c05132cded1f
 - name: docker.io/apache/tika
