@@ -3,11 +3,11 @@ images:
 - name: docker.io/library/redis
   newTag: 8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
 - name: docker.io/gotenberg/gotenberg
-  newTag: 9.13.0@sha256:5365650fad7b5e49bdff05b4a07486c64131c889008b0799a578c05132cded1f
+  newTag: 9.15.0@sha256:ac578fce188c065185f9d42e7799d989ad64c06536e166b7e890b113c48c2761
 - name: docker.io/apache/tika
   newTag: 3.4.0.0@sha256:9f3e5bb9da4229a971a4839416b3204499f20668ee834fa741a6a7504bbea7bf
 - name: ghcr.io/paperless-ngx/paperless-ngx
-  newTag: 3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0
+  newTag: 3.6.2@sha256:c73251886e7a45378371a3995a8dd29868e2e0473b02caf8c1da40f24df52628
 labels:
 - pairs:
     "app.kubernetes.io/name": paperless-ngx
