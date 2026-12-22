@@ -8,6 +8,8 @@ spec:
   interval: 15m
   path: ./deployments/pathweb/workloads/home-network/home-assistant
   prune: true
+  dependsOn:
+  - name: home-assistant-image-prepull
   sourceRef:
     kind: GitRepository
     name: rfhome-infrastructure

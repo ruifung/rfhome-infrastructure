@@ -1,0 +1,42 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: home-assistant-image-prepull-2026-12-0
+spec:
+  completions: 4
+  parallelism: 4
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: home-assistant-image-prepull
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/os: linux
+        location: rfhome
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-group
+                operator: In
+                values: [baldric, voyager]
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: home-assistant-image-prepull
+            topologyKey: kubernetes.io/hostname
+      containers:
+      - name: image-prepull
+        image: homeassistant/home-assistant:stable
+        command: ["/bin/sh", "-c", "exit 0"]
+      - name: matter-server-image-prepull
+        image: ghcr.io/matter-js/matterjs-server:stable
+        command: ["/bin/sh", "-c", "exit 0"]
+      - name: alpine-image-prepull
+        image: alpine:latest
+        command: ["/bin/sh", "-c", "exit 0"]
