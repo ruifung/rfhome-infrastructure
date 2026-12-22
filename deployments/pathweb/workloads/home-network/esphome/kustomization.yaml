@@ -1,7 +1,7 @@
 ---
 images:
 - name: esphome/esphome
-  newTag: 2026.11.3@sha256:db95cae8ee4a6a7dc26c3df34b9b3a5fa53d0ca6eebe63ce4b755fc1f65c9024
+  newTag: 2026.12.2@sha256:eea26faa83dd28f3ae78484ffad7c2b60fb4816fdb3a976e91a8a19aa8537ec7
 resources:
 - deployment.yaml
 - networkattachmentdefinition.yaml
