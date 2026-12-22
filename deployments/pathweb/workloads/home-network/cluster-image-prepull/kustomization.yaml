@@ -9,5 +9,7 @@ images:
   newTag: "1.6.1@sha256:5591f9f65926ca4b13b34cfd9c9888cb9d9ee9f147fe0b04c8e025cbeeee0eb7"
 - name: alpine
   newTag: "3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+- name: ghcr.io/riddix/home-assistant-matter-hub
+  newTag: "2.1.0@sha256:423b77e0467b2a9f1ff21f3c4b4fb0a03aa6a2d0bc47a8d2e3c352ddfed1516b"
 resources:
-- image-prepull-job.yaml
+- daemonset.yaml

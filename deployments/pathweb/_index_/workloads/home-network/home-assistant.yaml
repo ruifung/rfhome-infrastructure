@@ -9,7 +9,7 @@ spec:
   path: ./deployments/pathweb/workloads/home-network/home-assistant
   prune: true
   dependsOn:
-  - name: home-assistant-image-prepull
+  - name: cluster-image-prepull
     namespace: home-network
   sourceRef:
     kind: GitRepository

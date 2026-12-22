@@ -1,0 +1,42 @@
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: cluster-image-prepull
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cluster-image-prepull
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cluster-image-prepull
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/os: linux
+        location: rfhome
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-group
+                operator: In
+                values: [baldric, voyager]
+      initContainers:
+      - name: home-assistant-image
+        image: homeassistant/home-assistant:stable
+        command: ["/bin/sh", "-c", "true"]
+      - name: matter-server-image
+        image: ghcr.io/matter-js/matterjs-server:stable
+        command: ["/bin/sh", "-c", "true"]
+      - name: alpine-image
+        image: alpine:latest
+        command: ["/bin/sh", "-c", "true"]
+      - name: home-assistant-matter-hub-image
+        image: ghcr.io/riddix/home-assistant-matter-hub:latest
+        command: ["/bin/sh", "-c", "true"]
+      containers:
+      - name: pause
+        image: registry.k8s.io/pause:3.10
