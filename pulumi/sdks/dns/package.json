@@ -10,8 +10,8 @@
     },
     "dependencies": {
         "@pulumi/pulumi": "^3.269.0",
-        "@types/node": "^20",
-        "typescript": "^4.7.0"
+        "@types/node": "^26.0.0",
+        "typescript": "^7.0.0"
     },
     "pulumi": {
         "resource": true,
