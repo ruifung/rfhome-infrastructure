@@ -27,7 +27,7 @@
         "@pulumi/talos": "file:sdks\\talos",
         "@pulumi/tls": "^5.2.2",
         "@types/js-yaml": "^4.0.9",
-        "js-yaml": "^4.1.0"
+        "js-yaml": "^5.0.0"
     },
     "trustedDependencies": [
         "@pulumi/authentik",
