@@ -4,6 +4,10 @@ kind: DaemonSet
 metadata:
   name: cluster-image-prepull
 spec:
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 50%
   selector:
     matchLabels:
       app.kubernetes.io/name: cluster-image-prepull

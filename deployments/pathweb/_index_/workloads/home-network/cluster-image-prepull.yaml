@@ -6,6 +6,7 @@ metadata:
   namespace: home-network
 spec:
   interval: 15m
+  timeout: 30m
   path: ./deployments/pathweb/workloads/home-network/cluster-image-prepull
   prune: true
   wait: true
