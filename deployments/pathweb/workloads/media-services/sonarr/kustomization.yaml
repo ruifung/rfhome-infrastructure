@@ -2,7 +2,7 @@
 images:
 - name: linuxserver/sonarr
   newName: ghcr.io/linuxserver/sonarr
-  newTag: version-4.0.20.3014@sha256:8f4571cb63ab8f187723a0aa23c9346f5d12b85352e864267e1885ccbafca535
+  newTag: version-4.0.20.3014@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
 labels:
 - pairs:
     "app.kubernetes.io/name": sonarr
