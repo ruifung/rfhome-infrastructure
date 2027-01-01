@@ -8,8 +8,8 @@ spec:
   interval: 24h
   url: oci://ghcr.io/n8n-io/n8n-helm-chart/n8n
   ref:
-    tag: 2.1.0
-    digest: sha256:0f813984141f12eef691f1b4c1c572c9ed1a0ba2695005333172576571efe701
+    tag: 2.2.0
+    digest: sha256:d77d54a6bd3e1b972fdec2196769e8db37625c02eb635b18765f0d437f9aef32
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -48,7 +48,7 @@ spec:
     fullnameOverride: n8n
     image:
       repository: n8nio/n8n
-      tag: 3.8.2@sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278
+      tag: 3.8.6@sha256:592fd649373ab832def7de269a7cbfa9b623c49172ce686d4cd995463b4b2335
     secretRefs:
       existingSecret: n8n-secret
     securityContext:
@@ -120,7 +120,7 @@ spec:
       enabled: true
       image:
         repository: n8nio/runners
-        tag: 3.8.2@sha256:74e458147924b05a106cdb1071e8c302c237ed00ce5dc6e346ef12a058141c33
+        tag: 3.8.6@sha256:bc02f07ddeaeb471713a997392c05f718c8fbce0aefd3db48856ec89f9e52283
       authToken:
         existingSecret: n8n-secret
         existingSecretKey: N8N_TASK_RUNNER_AUTH_TOKEN
@@ -218,7 +218,7 @@ spec:
             path: /spec/template/spec/initContainers
             value:
             - name: patch-n8n
-              image: n8nio/n8n:3.8.2@sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278
+              image: n8nio/n8n:3.8.6@sha256:592fd649373ab832def7de269a7cbfa9b623c49172ce686d4cd995463b4b2335
               command:
               - sh
               - /etc/n8n-scripts/activate-ee.sh

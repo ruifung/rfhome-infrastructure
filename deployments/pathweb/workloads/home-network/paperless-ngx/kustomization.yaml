@@ -3,7 +3,7 @@ images:
 - name: docker.io/library/redis
   newTag: 8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
 - name: docker.io/gotenberg/gotenberg
-  newTag: 9.18.1@sha256:b3bb460eec075dc80f5d53275954cc56f0ea4e108672b6249141e7b6ea53003c
+  newTag: 9.19.1@sha256:ddb764b02da417ecd8c89189d8898779069052ebda192d3db8645df07aaa072d
 - name: docker.io/apache/tika
   newTag: 3.4.0.0@sha256:9f3e5bb9da4229a971a4839416b3204499f20668ee834fa741a6a7504bbea7bf
 - name: ghcr.io/paperless-ngx/paperless-ngx
