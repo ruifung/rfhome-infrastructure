@@ -2,7 +2,7 @@
 images:
 - name: linuxserver/bazarr
   newName: ghcr.io/linuxserver/bazarr
-  newTag: version-v1.6.3@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa
+  newTag: version-v1.6.3@sha256:8407a4208d7588b6dea994dec1e51268cf749c88d2931239d720fe01f0c44966
 labels:
 - pairs:
     "app.kubernetes.io/name": bazarr
